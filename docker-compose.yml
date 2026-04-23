@@ -1,0 +1,95 @@
+# ============================================
+# Adaptive Cyber Lab - Docker Compose
+# ============================================
+# Run: docker-compose up -d
+# Stop: docker-compose down
+# Logs: docker-compose logs -f
+# Reset: docker-compose down -v (removes DB data)
+
+services:
+  # ============================================
+  # MySQL Database
+  # ============================================
+  db:
+    image: mysql:8.0
+    container_name: cyberlab-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: cyberlab_root_2026
+      MYSQL_DATABASE: cyberlab
+      MYSQL_USER: cyberlab_user
+      MYSQL_PASSWORD: cyberlab_pass_2026
+    ports:
+      - "${DB_HOST_PORT:-3308}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-pcyberlab_root_2026",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ============================================
+  # Adaptive Cyber Lab Application
+  # ============================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberlab-app
+    restart: unless-stopped
+    ports:
+      - "${APP_HOST_PORT:-3002}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: mysql://cyberlab_user:cyberlab_pass_2026@db:3306/cyberlab
+      JWT_SECRET: cyberlab-jwt-secret-change-in-production-2026
+      VITE_APP_ID: local-dev
+      # ── Admin Account (created automatically on first run) ──
+      # Change these before deploying to production!
+      ADMIN_EMAIL: admin@cyberlab.com
+      ADMIN_PASSWORD: Admin@CyberLab2024!
+      ADMIN_NAME: CyberLab Admin
+      # ── Email / SMTP (optional — uncomment to enable email verification) ──
+      # EMAIL_HOST: smtp.gmail.com
+      # EMAIL_PORT: 587
+      # EMAIL_USER: your@gmail.com
+      # EMAIL_PASS: your_app_password
+      # EMAIL_FROM: "Adaptive Cyber Lab <no-reply@cyberlab.com>"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:3000/",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mysql_data:
+    driver: local

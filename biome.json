@@ -1,0 +1,29 @@
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "javascript": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "style": {
+        "noInlineStyles": "off"
+      }
+    },
+    "ignore": ["node_modules", ".next", "dist", "build", "coverage"]
+  },
+  "overrides": [
+    {
+      "include": ["client/src/pages/Home.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noInlineStyles": "off"
+          }
+        }
+      }
+    }
+  ]
+}

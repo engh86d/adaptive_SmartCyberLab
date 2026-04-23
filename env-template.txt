@@ -1,0 +1,61 @@
+# ============================================
+# Adaptive Smart CyberLab - Environment Variables
+# ============================================
+# Rename this file to .env and fill in your values:
+#   cp env-template.txt .env
+# ============================================
+
+# Database Connection (Required)
+# Format: mysql://username:password@host:port/database_name
+DATABASE_URL=mysql://cyberlab_user:your_password@localhost:3306/cyberlab
+
+# Authentication Secret (Required - change this to a random string)
+JWT_SECRET=change-this-to-a-random-secret-key-at-least-32-chars
+
+# App Configuration
+VITE_APP_ID=cyberlab-local
+VITE_APP_TITLE=Adaptive Smart CyberLab
+
+# OAuth Configuration (for local development)
+OAUTH_SERVER_URL=http://localhost:3000
+VITE_OAUTH_PORTAL_URL=http://localhost:3000/login
+
+# Owner Configuration (the first admin user)
+OWNER_OPEN_ID=admin-user-id
+OWNER_NAME=Admin
+
+# ── Email / SMTP Configuration (for email verification & password reset) ──
+# If not set, emails will be sent via Ethereal test account (check server console for preview URL)
+# For Gmail: use App Password (not your regular password)
+#   1. Go to Google Account → Security → 2-Step Verification → App Passwords
+#   2. Generate a password for "Mail" and use it below
+# EMAIL_HOST=smtp.gmail.com
+# EMAIL_PORT=587
+# EMAIL_USER=your@gmail.com
+# EMAIL_PASS=your_app_password_here
+# EMAIL_FROM=Adaptive Cyber Lab <no-reply@cyberlab.com>
+#
+# You can also use the equivalent SMTP_* names if you prefer:
+# SMTP_HOST=smtp.gmail.com
+# SMTP_PORT=587
+# SMTP_USER=your@gmail.com
+# SMTP_PASS=your_app_password_here
+# SMTP_FROM=Adaptive Cyber Lab <no-reply@cyberlab.com>
+#
+# For other providers:
+#   Outlook/Hotmail: smtp-mail.outlook.com / port 587
+#   Yahoo:           smtp.mail.yahoo.com   / port 587
+#   Custom SMTP:     your.smtp.server      / port 587 or 465
+
+# Optional - Leave empty for local development
+BUILT_IN_FORGE_API_URL=
+BUILT_IN_FORGE_API_KEY=
+VITE_FRONTEND_FORGE_API_KEY=
+VITE_FRONTEND_FORGE_API_URL=
+VITE_ANALYTICS_ENDPOINT=
+VITE_ANALYTICS_WEBSITE_ID=
+VITE_APP_LOGO=
+
+# Docker Compose host port for the app container (optional)
+# Default is 3002 so Docker does not occupy the local dev port 3000.
+# APP_HOST_PORT=3002
